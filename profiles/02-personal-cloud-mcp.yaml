@@ -1,0 +1,35 @@
+id: 02-personal-cloud-mcp
+name: Personal Cloud + MCP Server
+maturity: recommended
+summary: >
+  Production-ready personal proof server with Streamable HTTP MCP (/mcp), REST API,
+  CLI uploader, SQLite persistence, owner-only /admin, unlisted noindex /r/:slug pages,
+  multi-app connected chain cards, and real 1200x630 PNG Slack/Open Graph unfurls.
+
+defaults:
+  runtime: node-sqlite
+  database: sqlite
+  adminMode: bearer-session
+  agentMode: bearer-token
+  mediaBackend: local-disk
+  maxImageBytes: 5242880
+
+required_phases:
+  - P0-proof-server-and-viewer
+  - P1-mcp-and-cli-ingest
+  - P2-unfurls-and-production-ops
+  - P3-optional-modules
+
+default_modules:
+  - multi-app-chain-proofs
+
+optional_upgrades:
+  - oidc-admin-sso
+  - cdn-object-media
+  - short-link-redirect
+  - slack-notify-hook
+
+first_milestone: >
+  Point Claude Code, Codex, or Antigravity at https://your-receipt-host/mcp ->
+  agent calls create_receipt at the end of a task -> paste the /r/:slug link into Slack
+  with a crisp PNG unfurl and zero-login 15-second review on desktop and iPhone.

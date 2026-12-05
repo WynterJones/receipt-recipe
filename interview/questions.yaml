@@ -1,0 +1,85 @@
+# Conditional Interview Questions
+# Agents: auto-detect first, skip resolved questions, ask at most 7 total.
+
+version: "1.0.0"
+
+autodetect:
+  - id: os
+    cmd: "uname -sm"
+  - id: runtimes
+    cmd: "for b in node bun go python3 ruby sqlite3 docker; do command -v $b >/dev/null && echo $b; done"
+  - id: workspace_roots
+    cmd: "for d in ~/Work ~/Projects ~/Code ~/dev; do [ -d \"$d\" ] && echo \"$d\"; done"
+
+questions:
+  - id: target_dir
+    ask: "Where should I create your new repository, and what do you want to name your proof server?"
+    default: "~/Work/my-receipt (name: Receipt)"
+    affects: ["project.name", "project.targetDir"]
+
+  - id: scope_profile
+    ask: "Which starting profile fits how you plan to run Receipt?"
+    default: "02-personal-cloud-mcp"
+    options:
+      - value: "01-local-proof-server"
+        label: "Local Proof Server — zero-dep Node + SQLite + local disk media + REST API + CLI push (fastest local build)"
+        enables: ["multi-app-chain-proofs"]
+      - value: "02-personal-cloud-mcp"
+        label: "Personal Cloud + MCP (Recommended) — deployed server + Streamable HTTP /mcp + owner-only /admin + multi-app chain cards + raster OG unfurls"
+        enables: ["multi-app-chain-proofs"]
+      - value: "03-team-multi-app-studio"
+        label: "Full Cloud Proof Rig — everything above + OIDC SSO for /admin + CDN/object media storage + short-link domain + Slack webhook hook"
+        enables: ["multi-app-chain-proofs", "oidc-admin-sso", "cdn-object-media", "short-link-redirect", "slack-notify-hook"]
+
+  - id: runtime_stack
+    ask: "Keep the Node 22+ TypeScript/ESM + SQLite reference stack, or build in another runtime?"
+    default: "node-sqlite"
+    options:
+      - value: "node-sqlite"
+        label: "Node 22+ (zero/minimal deps + node:sqlite, SSR HTML/CSS/JS) (Recommended)"
+      - value: "bun-sqlite"
+        label: "Bun + bun:sqlite (fast single-runtime server)"
+      - value: "go-sqlite"
+        label: "Go + net/http + SQLite (single static binary)"
+      - value: "custom"
+        label: "Custom stack (e.g. Python/FastAPI or Rails 8 — recorded in .recipe/decisions.md)"
+
+  - id: admin_auth
+    ask: "How should owner-only /admin authentication work?"
+    default: "bearer-session"
+    options:
+      - value: "bearer-session"
+        label: "Owner secret / magic login token -> HttpOnly session cookie (simplest, zero external IdP)"
+      - value: "oidc-pkce"
+        label: "OIDC + PKCE SSO (Google, GitHub/Auth0, PocketID, or your own OIDC hub — enables oidc-admin-sso module)"
+      - value: "passkey-webauthn"
+        label: "Single-owner WebAuthn passkey + recovery token"
+
+  - id: media_storage
+    ask: "Where should uploaded receipt screenshots live?"
+    default: "local-disk"
+    options:
+      - value: "local-disk"
+        label: "Content-addressed files on persistent server disk (DATA_DIR/media) — simplest single-box deploy"
+      - value: "cdn-object"
+        label: "External object storage / CDN (S3, Cloudflare R2, or Bunny Storage — enables cdn-object-media module)"
+
+  - id: optional_modules
+    ask: "Want any extra modules beyond your profile defaults?"
+    condition: "scope_profile != '03-team-multi-app-studio'"
+    multi: true
+    default: []
+    options:
+      - value: "short-link-redirect"
+        label: "Short-Link Redirect — optional short domain (r.yourdomain.com/:slug -> /r/:slug)"
+      - value: "slack-notify-hook"
+        label: "Slack Notify Hook — optional incoming webhook ping whenever an agent publishes a new receipt"
+      - value: "cdn-object-media"
+        label: "CDN / Object Media — offload uploaded screenshots and OG PNGs to S3/R2/Bunny"
+      - value: "oidc-admin-sso"
+        label: "OIDC Admin SSO — owner-only OIDC + PKCE sign-in for /admin"
+
+  - id: public_url
+    ask: "What base URL will serve your receipts (used for /r/:slug links, OG tags, and MCP responses)?"
+    default: "http://localhost:4180 (override via PUBLIC_URL env in production)"
+    affects: ["project.publicUrl"]

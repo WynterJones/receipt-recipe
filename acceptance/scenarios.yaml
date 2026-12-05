@@ -1,0 +1,145 @@
+# Black-Box Acceptance Scenarios — Receipt Open Recipe
+# Agents: verify every phase gate against these scenarios and acceptance/fixtures/.
+
+version: "1.0.0"
+
+phases:
+  P0:
+    - id: AC-P0-01
+      title: Authenticated ingest, SQLite persistence & untrusted payload rejection
+      given: Server running with RECEIPT_TOKEN set, plus acceptance/fixtures/single-app-receipt.json and acceptance/fixtures/invalid-payloads.json
+      when: Agent sends POST /api/receipts without token, with wrong token, with each invalid fixture, and with the valid fixture followed by a server restart
+      then:
+        - Missing or wrong Bearer token returns HTTP 401 JSON
+        - "Every invalid payload (missing title, javascript: URL, non-image MIME, oversized string, SVG upload) returns HTTP 400 or 413 JSON and persists nothing"
+        - Valid payload returns HTTP 201 with unguessable slug (prefix + >= 8 random hex chars), decodes inline raster images to content-addressed /media/:hash.:ext paths, and survives a full server restart
+
+    - id: AC-P0-02
+      title: Single-viewport Thermal Receipt Viewer & borderless stage navigation
+      given: Stored single-app receipt opened at /r/:slug in a real browser at 1440x900 with zero cookies/login
+      when: Reviewer clicks numbered lines on the paper slip, clicks < and > arrows, and presses physical ArrowRight and ArrowLeft keys
+      then:
+        - "Page fits inside 100dvh with zero vertical page scroll and unclipped paper drop-shadow (clip-path on chute, never overflow: hidden)"
+        - Desktop and iPhone screenshots render side-by-side directly on the warm #F7F7F5 desk without a nested enclosing card frame
+        - Clicking slip lines, clicking < / > arrows, and pressing ArrowRight / ArrowLeft update both the active charcoal slip line (aria-current="step") and visible proof slide
+
+    - id: AC-P0-03
+      title: Optional reference row & zero novelty fluff
+      given: Two receipts — one with references.pr/site/slack and one with no references
+      when: Opening both receipts at /r/:slug
+      then:
+        - Receipt with references renders compact PR, Site, Slack links (target="_blank" rel="noopener noreferrer") neatly above the faint texture barcode
+        - Receipt without references omits the reference row completely
+        - Neither receipt contains approval stamps, viewer-stamp buttons, comment boxes, receipt numbers printed under the barcode, timing chatter, or copy-link toolbar clutter
+
+    - id: AC-P0-04
+      title: Public explainer /, real 404s & /health contract
+      given: Running server with stored receipts
+      when: Unauthenticated visitor requests GET /, GET /does-not-exist, GET /r/nonexistent-slug, GET /api/receipts/nonexistent-slug, and GET /health
+      then:
+        - GET / returns HTTP 200 calm 1-page explainer with zero login wall and zero private receipt titles or slugs leaked
+        - Unknown browser paths return HTTP 404 HTML; unknown /api/* paths return HTTP 404 JSON
+        - "GET /health returns HTTP 200 JSON with ok: true, service, release, and uptime_s"
+
+  P1:
+    - id: AC-P1-01
+      title: Streamable HTTP MCP round-trip (/mcp)
+      given: Running server with RECEIPT_TOKEN set
+      when: MCP client sends initialize, tools/list, create_receipt, get_receipt, list_receipts, and delete_receipt to POST /mcp
+      then:
+        - Unauthenticated /mcp call returns HTTP 401
+        - tools/list exposes create_receipt, get_receipt, list_receipts, and delete_receipt matching spec/contracts/mcp-tools.json
+        - create_receipt returns a live /r/:slug URL, get_receipt & list_receipts return the stored receipt, and delete_receipt removes it so /r/:slug returns 404
+
+    - id: AC-P1-02
+      title: CLI local image upload & VERIFY.md check parsing
+      given: Local receipt JSON referencing local PNG files plus a verify_md block containing two "[x]" checks and one "[ ]" check
+      when: Running receipt-push against the live server
+      then:
+        - Local images upload cleanly and render with HTTP 200 on the created /r/:slug page
+        - 'Unchecked "[ ]" item remains ok: false and displays "1 check still open" in amber on the slip'
+        - Running receipt-push with a missing file or invalid token exits non-zero with a plain error message
+
+    - id: AC-P1-03
+      title: Owner-only /admin boundary & delete flow
+      given: Running server with at least one stored receipt
+      when: Unauthenticated user visits GET /admin, then owner signs in via configured auth mode and deletes a receipt
+      then:
+        - Unauthenticated GET /admin redirects to /admin/login without leaking stored receipts
+        - Authenticated owner views the receipt grid and deletes one receipt with CSRF protection, causing GET /r/:slug to return 404
+
+  P2:
+    - id: AC-P2-01
+      title: Raster OG / Slack unfurl tags & unlisted indexing protection
+      given: Stored receipt with screenshots opened via GET /r/:slug and GET /robots.txt
+      when: Inspecting HTML head, response headers, og:image URL, and robots.txt
+      then:
+        - 'HTML includes og:title, og:description, og:url, twitter:card=summary_large_image, and an absolute raster og:image URL that returns HTTP 200 (PNG/JPEG/WebP, never SVG)'
+        - '/r/:slug includes <meta name="robots" content="noindex, nofollow">, X-Robots-Tag: noindex, nofollow, and Referrer-Policy: no-referrer'
+        - /robots.txt disallows /r/ and /admin
+
+    - id: AC-P2-02
+      title: Mobile 375px iPhone-first proof rendering
+      given: Stored receipt containing slides with both desktop and iPhone screenshots
+      when: Opening /r/:slug in a 375x812 mobile viewport
+      then:
+        - Zero horizontal overflow (scrollWidth <= 375)
+        - Paper slip stacks cleanly above the visual stage
+        - Slides with both frames hide the wide desktop screenshot and display the iPhone screenshot directly at full stage width
+
+    - id: AC-P2-03
+      title: Production security headers & fail-closed token enforcement
+      given: Server started in production mode without RECEIPT_TOKEN and then with RECEIPT_TOKEN
+      when: Inspecting response headers on /, /r/:slug, and /media/:hash.:ext and calling POST /api/receipts
+      then:
+        - Missing RECEIPT_TOKEN fails closed (never accepts unauthenticated POST /api/receipts or /mcp in production)
+        - "Responses include Content-Security-Policy (with frame-ancestors 'none'), X-Content-Type-Options: nosniff, and X-Request-Id"
+
+modules:
+  multi-app-chain-proofs:
+    - id: AC-MOD-CHAIN-01
+      title: Multi-app chain hops with screenshot, email arrival card & record card
+      given: acceptance/fixtures/multi-app-chain-receipt.json posted to POST /api/receipts
+      when: Opening the created /r/:slug and stepping through hops 01 to 04
+      then:
+        - Each hop renders as one numbered line on the exact same thermal paper slip
+        - Hop 02 renders a clean white key/value record card with dashed dividers (no raw JSON)
+        - Hop 03 renders a clean white email arrival card with subject, from, body, and CTA badge (with all HTML escaped)
+        - Hop with an unchecked check displays the amber open-dash mark on its slip line
+
+  cdn-object-media:
+    - id: AC-MOD-CDN-01
+      title: Content-addressed CDN/object storage deduplication
+      given: Mock or live S3/R2/Bunny storage endpoint configured via MEDIA_* env vars
+      when: Submitting two receipts containing the identical base64 PNG screenshot
+      then:
+        - First upload writes media/<hash16>.png once and rewrites image URL to MEDIA_PUBLIC_BASE_URL
+        - Second upload detects existing sha256 in SQLite and skips duplicate remote PUT
+
+  oidc-admin-sso:
+    - id: AC-MOD-OIDC-01
+      title: Owner-only OIDC + PKCE login with allowlist enforcement
+      given: Configured OIDC issuer and OIDC_ALLOWED_EMAILS allowlist
+      when: An unlisted email completes OIDC callback, then an allowlisted owner email completes OIDC callback
+      then:
+        - Non-allowlisted user receives HTTP 403 and no session cookie
+        - Allowlisted owner receives HttpOnly SameSite=Lax session cookie and loads /admin cleanly
+
+  short-link-redirect:
+    - id: AC-MOD-SHORT-01
+      title: Short domain redirect without open redirects
+      given: Server configured with SHORT_URL=https://r.example.com and one valid receipt slug
+      when: "Requesting GET /<valid-slug> and GET /<unknown-slug> with Host: r.example.com"
+      then:
+        - "Valid slug returns HTTP 302 to <PUBLIC_URL>/r/<valid-slug> with X-Robots-Tag: noindex, nofollow"
+        - Unknown slug returns HTTP 404 (never redirects blindly)
+
+  slack-notify-hook:
+    - id: AC-MOD-SLACK-01
+      title: Non-blocking Slack webhook notification & opt-out
+      given: Server configured with SLACK_WEBHOOK_URL pointing to a local mock receiver (first 200, then unreachable)
+      when: "Creating one receipt with notify omitted, one with notify: false, and one while webhook receiver is down"
+      then:
+        - Normal creation posts one plain-English line containing title and link
+        - "notify: false suppresses the webhook call"
+        - Unreachable webhook logs a warning and still returns HTTP 201 for the receipt

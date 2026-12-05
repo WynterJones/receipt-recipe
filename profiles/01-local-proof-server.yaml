@@ -1,0 +1,32 @@
+id: 01-local-proof-server
+name: Local Proof Server
+maturity: lean
+summary: >
+  Single-process Node 22+ server with SQLite, local content-addressed disk media,
+  REST API, CLI uploader, calm public / explainer, owner-only /admin, and the full
+  1-viewport Thermal Receipt Viewer at /r/:slug.
+
+defaults:
+  runtime: node-sqlite
+  database: sqlite
+  adminMode: bearer-session
+  agentMode: bearer-token
+  mediaBackend: local-disk
+  maxImageBytes: 5242880
+
+required_phases:
+  - P0-proof-server-and-viewer
+  - P1-mcp-and-cli-ingest
+
+default_modules:
+  - multi-app-chain-proofs
+
+optional_upgrades:
+  - cdn-object-media
+  - oidc-admin-sso
+  - short-link-redirect
+  - slack-notify-hook
+
+first_milestone: >
+  Boot locally, push a receipt with real desktop + iPhone screenshots via CLI or REST,
+  and step through every numbered line on the thermal slip with clicks and arrow keys.

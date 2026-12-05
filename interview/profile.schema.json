@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WynterJones/receipt-recipe/interview/profile.schema.json",
+  "title": "Open Recipe Receipt Lockfile",
+  "description": "Validated user profile written to .recipe/lock.yaml inside the user's generated Receipt server repository.",
+  "type": "object",
+  "required": [
+    "recipe",
+    "specVersion",
+    "createdAt",
+    "project",
+    "profile",
+    "environment",
+    "stack",
+    "auth",
+    "storage",
+    "modules",
+    "phases"
+  ],
+  "properties": {
+    "recipe": {
+      "type": "string",
+      "const": "receipt-recipe"
+    },
+    "specVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "targetDir"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "targetDir": { "type": "string", "minLength": 1 },
+        "publicUrl": { "type": "string", "default": "http://localhost:4180" },
+        "shortUrl": { "type": "string" }
+      }
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "01-local-proof-server",
+        "02-personal-cloud-mcp",
+        "03-team-multi-app-studio"
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "required": ["os", "arch"],
+      "properties": {
+        "os": { "type": "string", "enum": ["macos", "linux", "windows"] },
+        "arch": { "type": "string" }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "required": ["runtime", "database"],
+      "properties": {
+        "runtime": { "type": "string", "enum": ["node-sqlite", "bun-sqlite", "go-sqlite", "custom"] },
+        "database": { "type": "string", "enum": ["sqlite", "postgres", "json-file", "custom"] }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "required": ["adminMode", "agentMode"],
+      "properties": {
+        "adminMode": { "type": "string", "enum": ["bearer-session", "oidc-pkce", "passkey-webauthn"] },
+        "agentMode": { "type": "string", "enum": ["bearer-token"], "default": "bearer-token" }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "required": ["mediaBackend", "maxImageBytes"],
+      "properties": {
+        "mediaBackend": { "type": "string", "enum": ["local-disk", "cdn-object"] },
+        "maxImageBytes": { "type": "integer", "minimum": 524288, "maximum": 10485760, "default": 5242880 }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "multi-app-chain-proofs",
+          "cdn-object-media",
+          "oidc-admin-sso",
+          "short-link-redirect",
+          "slack-notify-hook"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "deviations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "phases": {
+      "type": "object",
+      "required": ["P0", "P1", "P2", "P3"],
+      "properties": {
+        "P0": { "type": "string", "enum": ["pending", "in_progress", "passed"] },
+        "P1": { "type": "string", "enum": ["pending", "in_progress", "passed"] },
+        "P2": { "type": "string", "enum": ["pending", "in_progress", "passed", "skipped"] },
+        "P3": { "type": "string", "enum": ["pending", "in_progress", "passed", "skipped"] }
+      }
+    }
+  }
+}

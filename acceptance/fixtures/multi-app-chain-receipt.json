@@ -1,0 +1,84 @@
+{
+  "title": "Free Guide Signup Chain",
+  "slug": "free-guide-signup",
+  "hops": [
+    {
+      "app": "Opt-In Page",
+      "platform": "Static Site",
+      "url": "https://example.com/guide",
+      "does": "Visitor enters email and clicks send.",
+      "checks": [
+        { "label": "Form submits cleanly on desktop and iPhone", "ok": true }
+      ],
+      "evidence": [
+        {
+          "type": "screenshot",
+          "device": "desktop",
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+        },
+        {
+          "type": "screenshot",
+          "device": "iphone",
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII="
+        }
+      ]
+    },
+    {
+      "app": "CRM Contact",
+      "platform": "ClickFunnels",
+      "does": "Contact saved with lead-magnet tag.",
+      "checks": [
+        { "label": "Contact created and tagged once", "ok": true }
+      ],
+      "evidence": [
+        {
+          "type": "record",
+          "title": "CRM Contact Record",
+          "fields": [
+            ["Email", "test-inbox@example.com"],
+            ["Tag", "free-guide-optin"],
+            ["Status", "Subscribed"],
+            ["Cleanup", "Test contact removed after check"]
+          ]
+        }
+      ]
+    },
+    {
+      "app": "Delivery Email",
+      "platform": "Postmark",
+      "does": "Download email lands in inbox.",
+      "checks": [
+        { "label": "Download link returns HTTP 200", "ok": true }
+      ],
+      "evidence": [
+        {
+          "type": "email",
+          "from": "Hello <hello@example.com>",
+          "to": "test-inbox@example.com",
+          "subject": "Your Free Guide is ready",
+          "body": "Thanks for signing up.\n\nClick below to download your guide PDF right away.",
+          "cta": "Download Guide"
+        }
+      ]
+    },
+    {
+      "app": "Member App",
+      "platform": "Web App",
+      "does": "Signed-in account opens Day 1 lesson.",
+      "checks": [
+        { "label": "Account opens Day 1 lesson", "ok": true },
+        { "label": "Welcome banner dismissed on mobile", "ok": false }
+      ],
+      "evidence": [
+        {
+          "type": "screenshot",
+          "device": "iphone",
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII="
+        }
+      ]
+    }
+  ],
+  "references": {
+    "site": "https://example.com/guide"
+  }
+}

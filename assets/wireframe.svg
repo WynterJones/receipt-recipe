@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" role="img" aria-label="Receipt Open Recipe concept wireframe showing the dark brushed thermal printer slot feeding a serrated paper slip on the left where each numbered line maps to a borderless Desktop and iPhone proof slide on the right, fed by MCP and REST ingest">
+  <defs>
+    <linearGradient id="slotGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#303036"/>
+      <stop offset="52%" stop-color="#1B1B1F"/>
+      <stop offset="100%" stop-color="#111114"/>
+    </linearGradient>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F9F7F1"/>
+      <stop offset="10%" stop-color="#FFFDF9"/>
+      <stop offset="90%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F9F6EF"/>
+    </linearGradient>
+    <linearGradient id="activeLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27272B"/>
+      <stop offset="100%" stop-color="#161619"/>
+    </linearGradient>
+    <filter id="paperShadow" x="-18%" y="-6%" width="136%" height="122%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1C1917" flood-opacity="0.12"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1C1917" flood-opacity="0.08"/>
+    </filter>
+    <filter id="screenShadow" x="-12%" y="-8%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#18181B" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#18181B" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Warm Desk Canvas -->
+  <rect width="1120" height="580" rx="20" fill="#F7F7F5"/>
+  <rect x="0.5" y="0.5" width="1119" height="579" rx="19.5" fill="none" stroke="#E4E2DC"/>
+
+  <!-- Calm Top Bar -->
+  <line x1="0" y1="52" x2="1120" y2="52" stroke="#E4E2DC"/>
+  <rect x="36" y="16" width="22" height="22" rx="6" fill="#18181B"/>
+  <path d="M42 21h10v12l-1.7-1.1L48.7 33 47 31.9 45.3 33l-1.6-1.1L42 33z" fill="#FFFDF9"/>
+  <text x="68" y="32" fill="#141417" font-family="-apple-system, Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="-0.2">Receipt</text>
+  <text x="1084" y="31" text-anchor="end" fill="#6E6B63" font-family="ui-monospace, Menlo, monospace" font-size="11">/r/checkout-upgrade-a9f3c21e  ·  noindex  ·  zero login</text>
+
+  <!-- LEFT: Dark Brushed Printer Slot + Serrated Thermal Slip -->
+  <g transform="translate(40, 74)">
+    <!-- Brushed Slot -->
+    <rect x="0" y="0" width="296" height="18" rx="9" fill="url(#slotGrad)"/>
+    <rect x="12" y="12" width="272" height="3" rx="1.5" fill="#020203"/>
+
+    <!-- Serrated Paper Slip with unclipped layered drop-shadow -->
+    <g filter="url(#paperShadow)" transform="translate(14, 14)">
+      <path d="M0 0 H268 V364
+               L262 372 L256 364 L250 372 L244 364 L238 372 L232 364 L226 372 L220 364
+               L214 372 L208 364 L202 372 L196 364 L190 372 L184 364 L178 372 L172 364
+               L166 372 L160 364 L154 372 L148 364 L142 372 L136 364 L130 372 L124 364
+               L118 372 L112 364 L106 372 L100 364 L94 372 L88 364 L82 372 L76 364
+               L70 372 L64 364 L58 372 L52 364 L46 372 L40 364 L34 372 L28 364
+               L22 372 L16 364 L10 372 L4 364 L0 368 Z"
+            fill="url(#paperGrad)"/>
+
+      <!-- Top cast shadow from printer mouth -->
+      <rect x="0" y="0" width="268" height="12" fill="#121216" fill-opacity="0.08"/>
+
+      <!-- Slip Header -->
+      <rect x="18" y="22" width="32" height="32" rx="8" fill="#18181B"/>
+      <path d="M26 29h16v18l-2.7-1.7L36.7 47 34 45.3 31.3 47l-2.6-1.7L26 47z" fill="#FFFDF9"/>
+      <text x="60" y="36" fill="#141417" font-family="-apple-system, Inter, sans-serif" font-size="14" font-weight="700">Checkout Upgrade</text>
+      <text x="60" y="52" fill="#141417" font-family="-apple-system, Inter, sans-serif" font-size="14" font-weight="700">Flow</text>
+
+      <!-- Dashed Divider -->
+      <line x1="18" y1="68" x2="250" y2="68" stroke="#D8D4C9" stroke-dasharray="4 3"/>
+
+      <!-- Numbered Slip Lines (each line = 1 proof slide) -->
+      <!-- Line 01 (Active Dark Pill) -->
+      <rect x="16" y="80" width="236" height="38" rx="9" fill="url(#activeLine)"/>
+      <text x="28" y="103" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11" font-weight="600">01</text>
+      <text x="52" y="103" fill="#FFFFFF" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600">Pricing Page</text>
+      <path d="M232 99 l3 3 l6 -6" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Line 02 -->
+      <text x="28" y="143" fill="#6E6B63" font-family="ui-monospace, monospace" font-size="11" font-weight="500">02</text>
+      <text x="52" y="143" fill="#18181B" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600">Card Checkout</text>
+      <path d="M232 139 l3 3 l6 -6" fill="none" stroke="#116946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Line 03 -->
+      <text x="28" y="181" fill="#6E6B63" font-family="ui-monospace, monospace" font-size="11" font-weight="500">03</text>
+      <text x="52" y="181" fill="#18181B" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600">Receipt Email</text>
+      <path d="M232 177 l3 3 l6 -6" fill="none" stroke="#116946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Line 04 (Open Check Example) -->
+      <text x="28" y="219" fill="#6E6B63" font-family="ui-monospace, monospace" font-size="11" font-weight="500">04</text>
+      <text x="52" y="219" fill="#18181B" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600">Billing Dashboard</text>
+      <line x1="232" y1="215" x2="240" y2="215" stroke="#9A5B04" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Quiet open check count -->
+      <text x="28" y="252" fill="#9A5B04" font-family="-apple-system, Inter, sans-serif" font-size="11.5" font-weight="600">1 check still open</text>
+
+      <!-- Dashed Divider -->
+      <line x1="18" y1="274" x2="250" y2="274" stroke="#D8D4C9" stroke-dasharray="4 3"/>
+
+      <!-- Optional Quiet Reference Row (only when provided) -->
+      <text x="134" y="298" text-anchor="middle" fill="#52525B" font-family="-apple-system, Inter, sans-serif" font-size="11.5" font-weight="500">PR  ·  Site  ·  Slack</text>
+
+      <!-- Pure Texture Barcode (no printed serial number) -->
+      <g fill="#27272A" opacity="0.22" transform="translate(52, 316)">
+        <rect x="0" width="2" height="18"/><rect x="4" width="1" height="18"/><rect x="8" width="3" height="18"/>
+        <rect x="13" width="1" height="18"/><rect x="17" width="2" height="18"/><rect x="22" width="3" height="18"/>
+        <rect x="27" width="1" height="18"/><rect x="31" width="2" height="18"/><rect x="35" width="1" height="18"/>
+        <rect x="39" width="3" height="18"/><rect x="44" width="2" height="18"/><rect x="49" width="1" height="18"/>
+        <rect x="53" width="2" height="18"/><rect x="58" width="3" height="18"/><rect x="63" width="1" height="18"/>
+        <rect x="67" width="2" height="18"/><rect x="72" width="1" height="18"/><rect x="76" width="3" height="18"/>
+        <rect x="81" width="2" height="18"/><rect x="86" width="1" height="18"/><rect x="90" width="3" height="18"/>
+        <rect x="95" width="1" height="18"/><rect x="99" width="2" height="18"/><rect x="104" width="2" height="18"/>
+        <rect x="109" width="1" height="18"/><rect x="113" width="3" height="18"/><rect x="118" width="1" height="18"/>
+        <rect x="122" width="2" height="18"/><rect x="127" width="3" height="18"/><rect x="132" width="1" height="18"/>
+        <rect x="136" width="2" height="18"/><rect x="141" width="1" height="18"/><rect x="145" width="3" height="18"/>
+        <rect x="150" width="2" height="18"/><rect x="155" width="1" height="18"/><rect x="159" width="2" height="18"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- RIGHT: Borderless Visual Proof Stage (No nested card frame!) -->
+  <g transform="translate(376, 86)">
+    <!-- Left Arrow -->
+    <circle cx="22" cy="176" r="21" fill="#FFFFFF" stroke="#D6D3CB"/>
+    <path d="M25 169 l-6 7 l6 7" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Desktop Frame (74% visual weight, floating directly on desk) -->
+    <g filter="url(#screenShadow)" transform="translate(62, 34)">
+      <rect x="0" y="0" width="440" height="284" rx="12" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="440" height="30" rx="12" fill="#F1F0EC"/>
+      <rect x="0" y="18" width="440" height="12" fill="#F1F0EC"/>
+      <circle cx="16" cy="15" r="4" fill="#D4D1C8"/>
+      <circle cx="30" cy="15" r="4" fill="#D4D1C8"/>
+      <circle cx="44" cy="15" r="4" fill="#D4D1C8"/>
+      <rect x="124" y="8" width="192" height="14" rx="5" fill="#FFFFFF"/>
+      <!-- Clean Pricing UI Sketch inside desktop shot -->
+      <rect x="34" y="54" width="150" height="14" rx="4" fill="#18181B" opacity="0.85"/>
+      <rect x="34" y="76" width="230" height="9" rx="3" fill="#A1A1AA" opacity="0.5"/>
+      <rect x="34" y="106" width="176" height="146" rx="10" fill="#F7F7F5" stroke="#E4E2DC"/>
+      <rect x="228" y="106" width="178" height="146" rx="10" fill="#FFFDF9" stroke="#116946" stroke-width="1.5"/>
+      <rect x="246" y="124" width="66" height="12" rx="4" fill="#18181B"/>
+      <rect x="246" y="148" width="104" height="18" rx="4" fill="#116946"/>
+      <rect x="246" y="182" width="136" height="8" rx="3" fill="#D4D1C8"/>
+      <rect x="246" y="198" width="118" height="8" rx="3" fill="#D4D1C8"/>
+      <rect x="246" y="218" width="140" height="22" rx="6" fill="#18181B"/>
+    </g>
+
+    <!-- iPhone Frame (23% visual weight, side-by-side directly on desk) -->
+    <g filter="url(#screenShadow)" transform="translate(524, 34)">
+      <rect x="0" y="0" width="136" height="284" rx="22" fill="#18181B"/>
+      <rect x="6" y="6" width="124" height="272" rx="17" fill="#FFFFFF"/>
+      <rect x="46" y="13" width="44" height="6" rx="3" fill="#18181B"/>
+      <rect x="18" y="36" width="84" height="10" rx="3" fill="#18181B" opacity="0.85"/>
+      <rect x="18" y="56" width="100" height="118" rx="9" fill="#FFFDF9" stroke="#116946" stroke-width="1.5"/>
+      <rect x="28" y="70" width="54" height="10" rx="3" fill="#18181B"/>
+      <rect x="28" y="90" width="66" height="14" rx="4" fill="#116946"/>
+      <rect x="28" y="116" width="76" height="7" rx="3" fill="#D4D1C8"/>
+      <rect x="28" y="138" width="80" height="22" rx="6" fill="#18181B"/>
+      <rect x="18" y="188" width="100" height="74" rx="9" fill="#F7F7F5" stroke="#E4E2DC"/>
+    </g>
+
+    <!-- Right Arrow -->
+    <circle cx="682" cy="176" r="21" fill="#FFFFFF" stroke="#D6D3CB"/>
+    <path d="M679 169 l6 7 l-6 7" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Single Short Caption (< 8 words) -->
+    <text x="352" y="362" text-anchor="middle" fill="#52525B" font-family="-apple-system, Inter, sans-serif" font-size="14">Annual toggle updates both plan totals.</text>
+  </g>
+
+  <!-- Bottom Architecture Strip -->
+  <rect x="36" y="502" width="1048" height="54" rx="12" fill="#FFFDF9" stroke="#E4E2DC"/>
+  <text x="58" y="525" fill="#18181B" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">AI Agent</text>
+  <text x="58" y="542" fill="#6E6B63" font-family="-apple-system, sans-serif" font-size="11">Claude / Codex / AGY</text>
+
+  <text x="206" y="534" fill="#116946" font-family="ui-monospace, monospace" font-size="12" font-weight="700">── POST /mcp or /api/receipts ──►</text>
+
+  <text x="478" y="525" fill="#18181B" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">Proof Server + SQLite</text>
+  <text x="478" y="542" fill="#6E6B63" font-family="-apple-system, sans-serif" font-size="11">Public /  ·  Owner /admin  ·  Media CDN</text>
+
+  <text x="720" y="534" fill="#116946" font-family="ui-monospace, monospace" font-size="12" font-weight="700">── Unlisted /r/:slug ──►</text>
+
+  <text x="908" y="525" fill="#18181B" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">Teammate / Client</text>
+  <text x="908" y="542" fill="#6E6B63" font-family="-apple-system, sans-serif" font-size="11">1-click review in &lt; 15s</text>
+</svg>

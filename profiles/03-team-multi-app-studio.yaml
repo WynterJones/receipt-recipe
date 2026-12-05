@@ -1,0 +1,33 @@
+id: 03-team-multi-app-studio
+name: Full Cloud Proof Rig
+maturity: complete
+summary: >
+  Everything in Personal Cloud + MCP plus OIDC + PKCE SSO for /admin, external
+  S3/R2/Bunny object storage for stateless deploys, a dedicated short-link redirect
+  domain, and optional Slack webhook notifications on new receipts.
+
+defaults:
+  runtime: node-sqlite
+  database: sqlite
+  adminMode: oidc-pkce
+  agentMode: bearer-token
+  mediaBackend: cdn-object
+  maxImageBytes: 5242880
+
+required_phases:
+  - P0-proof-server-and-viewer
+  - P1-mcp-and-cli-ingest
+  - P2-unfurls-and-production-ops
+  - P3-optional-modules
+
+default_modules:
+  - multi-app-chain-proofs
+  - oidc-admin-sso
+  - cdn-object-media
+  - short-link-redirect
+  - slack-notify-hook
+
+first_milestone: >
+  Agent creates a 4-hop cross-app receipt via /mcp -> images upload to CDN ->
+  short link redirects cleanly -> Slack posts a clean unfurl -> owner manages
+  history behind OIDC SSO at /admin.

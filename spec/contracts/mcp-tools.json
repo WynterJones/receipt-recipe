@@ -1,0 +1,136 @@
+{
+  "protocol": "mcp-streamable-http",
+  "endpoint": "/mcp",
+  "auth": {
+    "type": "bearer",
+    "header": "Authorization: Bearer <RECEIPT_TOKEN>"
+  },
+  "server": {
+    "name": "receipt",
+    "version": "1.0.0",
+    "description": "Personal visual proof server for AI coding agents. Call create_receipt at the end of a task to produce one calm unlisted /r/:slug link."
+  },
+  "tools": [
+    {
+      "name": "create_receipt",
+      "description": "Call as the last step of a finished task to create an unlisted visual proof link (/r/:slug). Provide steps[] for a single-app walkthrough or hops[] for a multi-app connected chain. Keep step/hop titles to 2-5 words and captions under 8 words. Pass real desktop and iPhone screenshot URLs or base64 data URIs, plus any VERIFY.md checks and optional references (pr, site, slack).",
+      "inputSchema": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 160, "description": "Short plain-English title (3-7 words)." },
+          "slug": { "type": "string", "maxLength": 64, "description": "Optional readable slug prefix (random suffix is appended automatically)." },
+          "steps": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "properties": {
+                "title": { "type": "string", "maxLength": 60 },
+                "caption": { "type": "string", "maxLength": 300 },
+                "desktop": { "type": "string", "description": "https:// URL, /media/ path, or data:image/...;base64,..." },
+                "iphone": { "type": "string", "description": "https:// URL, /media/ path, or data:image/...;base64,..." },
+                "ok": { "type": "boolean" }
+              }
+            }
+          },
+          "hops": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "required": ["app"],
+              "properties": {
+                "app": { "type": "string", "maxLength": 60 },
+                "platform": { "type": "string", "maxLength": 60 },
+                "url": { "type": "string" },
+                "does": { "type": "string", "maxLength": 300 },
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["label"],
+                    "properties": {
+                      "label": { "type": "string" },
+                      "ok": { "type": "boolean" }
+                    }
+                  }
+                },
+                "evidence": {
+                  "type": "array",
+                  "description": "List of screenshot, email, or record evidence objects."
+                }
+              }
+            }
+          },
+          "checks": {
+            "type": "array",
+            "description": "Optional list of {label, ok} objects or '- [x] ...' strings."
+          },
+          "verify_md": {
+            "type": "string",
+            "description": "Optional VERIFY.md contents; '- [x]' and '- [ ]' lines become checks."
+          },
+          "references": {
+            "type": "object",
+            "properties": {
+              "pr": { "type": "string" },
+              "site": { "type": "string" },
+              "slack": { "type": "string" }
+            }
+          }
+        }
+      },
+      "returns": {
+        "type": "object",
+        "required": ["slug", "url", "title", "kind", "item_count", "open_checks", "created_at"],
+        "properties": {
+          "slug": { "type": "string" },
+          "url": { "type": "string" },
+          "short_url": { "type": "string", "nullable": true },
+          "og_image_url": { "type": "string", "nullable": true },
+          "title": { "type": "string" },
+          "kind": { "type": "string" },
+          "item_count": { "type": "integer" },
+          "open_checks": { "type": "integer" },
+          "created_at": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "get_receipt",
+      "description": "Fetch a previously created receipt by slug to inspect its URL, items, and open checks.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["slug"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        }
+      }
+    },
+    {
+      "name": "list_receipts",
+      "description": "List recent receipts (newest first), optionally filtered by kind ('single' or 'chain').",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 },
+          "offset": { "type": "integer", "minimum": 0, "default": 0 },
+          "kind": { "type": "string", "enum": ["single", "chain"] }
+        }
+      }
+    },
+    {
+      "name": "delete_receipt",
+      "description": "Delete a receipt by slug (for cleaning up test runs or superseded drafts).",
+      "inputSchema": {
+        "type": "object",
+        "required": ["slug"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        }
+      }
+    }
+  ]
+}

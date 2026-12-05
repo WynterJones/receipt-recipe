@@ -1,0 +1,29 @@
+{
+  "title": "Checkout Plan Upgrade Flow",
+  "slug": "checkout-upgrade",
+  "steps": [
+    {
+      "title": "Pricing Page",
+      "caption": "Annual toggle updates both plan totals.",
+      "desktop": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+      "iphone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII="
+    },
+    {
+      "title": "Card Checkout",
+      "caption": "Stripe checkout opens with annual discount applied.",
+      "desktop": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+      "iphone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII="
+    },
+    {
+      "title": "Billing Confirmation",
+      "caption": "Pro badge and receipt link show immediately.",
+      "desktop": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+    }
+  ],
+  "verify_md": "- [x] Desktop and iPhone checkout flows complete without errors\n- [x] Annual billing total matches Stripe invoice\n- [ ] Tax ID field verified for EU customers",
+  "references": {
+    "pr": "https://github.com/example/app/pull/142",
+    "site": "https://app.example.com/pricing",
+    "slack": "https://example.slack.com/archives/C01234567/p1700000000000000"
+  }
+}

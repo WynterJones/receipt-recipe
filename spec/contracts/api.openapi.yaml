@@ -1,0 +1,225 @@
+openapi: 3.1.0
+info:
+  title: Receipt Proof Server API
+  version: 1.0.0
+  description: >
+    REST contract for creating, retrieving, listing, and deleting agent-generated
+    visual proof receipts and content-addressed screenshots.
+paths:
+  /health:
+    get:
+      summary: Server liveness & observability check
+      responses:
+        "200":
+          description: Healthy server
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, service, release, uptime_s]
+                properties:
+                  ok: { type: boolean, const: true }
+                  service: { type: string }
+                  release: { type: string }
+                  uptime_s: { type: integer, minimum: 0 }
+                  receipts: { type: integer, minimum: 0 }
+                  observability:
+                    type: object
+                    properties:
+                      request_id: { type: boolean }
+
+  /api/receipts:
+    post:
+      summary: Create a new unlisted visual proof receipt
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "./receipt.schema.json"
+      responses:
+        "201":
+          description: Receipt created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReceiptSummary"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "413":
+          description: Request body or image exceeded maximum allowed size
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+    get:
+      summary: List recent receipts (newest first)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: offset
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: kind
+          in: query
+          schema: { type: string, enum: [single, chain] }
+      responses:
+        "200":
+          description: Paginated receipt summaries
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ReceiptSummary"
+                  total:
+                    type: integer
+                    minimum: 0
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/receipts/{slug}:
+    get:
+      summary: Fetch one normalized receipt document
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-z0-9-]+$" }
+      responses:
+        "200":
+          description: Receipt summary and normalized document
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [summary, receipt]
+                properties:
+                  summary:
+                    $ref: "#/components/schemas/ReceiptSummary"
+                  receipt:
+                    $ref: "./receipt.schema.json"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    delete:
+      summary: Delete a receipt by slug
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[a-z0-9-]+$" }
+      responses:
+        "200":
+          description: Receipt deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [deleted, slug]
+                properties:
+                  deleted: { type: boolean, const: true }
+                  slug: { type: string }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /api/media:
+    post:
+      summary: Upload one raster image (PNG, JPEG, WebP, GIF <= 5 MB) for reuse in receipts
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          image/png: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/webp: { schema: { type: string, format: binary } }
+          image/gif: { schema: { type: string, format: binary } }
+      responses:
+        "201":
+          description: Stored content-addressed media asset
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url, sha256, mime, bytes]
+                properties:
+                  url: { type: string }
+                  sha256: { type: string }
+                  mime: { type: string }
+                  bytes: { type: integer }
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "413":
+          description: Image exceeds 5 MB limit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    ReceiptSummary:
+      type: object
+      required: [slug, url, title, kind, item_count, open_checks, created_at]
+      properties:
+        slug: { type: string }
+        url: { type: string, format: uri }
+        short_url: { type: string, format: uri, nullable: true }
+        og_image_url: { type: string, format: uri, nullable: true }
+        title: { type: string }
+        kind: { type: string, enum: [single, chain] }
+        item_count: { type: integer, minimum: 0 }
+        open_checks: { type: integer, minimum: 0 }
+        created_at: { type: string, format: date-time }
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+        request_id: { type: string }
+  responses:
+    BadRequest:
+      description: Validation failed on untrusted payload
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unauthorized:
+      description: Missing or invalid Bearer token
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: Receipt not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"

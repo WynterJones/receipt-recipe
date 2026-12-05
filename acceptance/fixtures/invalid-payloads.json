@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "missing_title",
+      "expected_status": 400,
+      "payload": {
+        "steps": [
+          {
+            "title": "Home",
+            "desktop": "https://example.com/home.png"
+          }
+        ]
+      }
+    },
+    {
+      "name": "javascript_reference_url",
+      "expected_status": 400,
+      "payload": {
+        "title": "XSS Reference Attempt",
+        "references": {
+          "pr": "javascript:alert(1)"
+        }
+      }
+    },
+    {
+      "name": "svg_data_uri_rejected",
+      "expected_status": 400,
+      "payload": {
+        "title": "SVG Upload Attempt",
+        "steps": [
+          {
+            "title": "Bad Image",
+            "desktop": "data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9ImFsZXJ0KDEpIi8+"
+          }
+        ]
+      }
+    },
+    {
+      "name": "step_without_any_image",
+      "expected_status": 400,
+      "payload": {
+        "title": "Empty Step",
+        "steps": [
+          {
+            "title": "No Screenshot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chain_without_hops",
+      "expected_status": 400,
+      "payload": {
+        "title": "Broken Chain",
+        "kind": "chain",
+        "hops": []
+      }
+    },
+    {
+      "name": "spoofed_png_magic_bytes",
+      "expected_status": 400,
+      "payload": {
+        "title": "Fake PNG Payload",
+        "steps": [
+          {
+            "title": "Fake PNG",
+            "desktop": "data:image/png;base64,PGh0bWw+PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0PjwvaHRtbD4="
+          }
+        ]
+      }
+    }
+  ]
+}
